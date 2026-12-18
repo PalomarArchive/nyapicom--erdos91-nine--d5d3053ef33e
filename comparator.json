@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["Erdos91Nine.erdos_91_nine"],
+  "definition_names": [
+    "distanceSet",
+    "distinctDistances",
+    "minimalDistinctDistances",
+    "Erdos91Nine.IsOptimal",
+    "Erdos91Nine.DilationEquivSimilar",
+    "Erdos91Nine.UniqueMinimizer"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

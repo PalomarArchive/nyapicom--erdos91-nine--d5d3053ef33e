@@ -1,0 +1,158 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Non-uniqueness of optimal 9-point distance configurations (Erdős Problem 91, n = 9)"
+  description: >-
+    A formal proof in Lean 4 + Mathlib of the n = 9 case of Erdős Problem 91 in
+    the form stated as Erdos91.erdos_91.variants.nine in
+    google-deepmind/formal-conjectures: the minimum number of distinct pairwise
+    distances determined by 9 points in R^2 is 4, and there exist at least two
+    non-similar 9-point sets attaining 4 distinct distances (a 9-point patch of
+    the triangular lattice and the vertices of a regular nonagon).
+  authors:
+    - "nyapicom"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "nyapicom"
+
+classification:
+  arxiv: ["math.CO", "math.MG"]
+  msc2020: ["52C10"]
+
+sources:
+  - title: "Some combinatorial and metric problems in geometry"
+    authors:
+      - "Paul Erdős"
+    type: "article"
+    location: "Intuitive geometry (Siófok, 1985), Colloq. Math. Soc. János Bolyai 48 (1987), 167–177"
+    relationship: "formalizes"
+    note: >-
+      On p. 171, Erdős remarks that for n = 9 there are at least two
+      non-similar optimal configurations minimizing the number of distinct
+      distances in the plane. The formal proof here was planned independently
+      without consulting a published proof of the n = 9 case.
+    author_endorsement: "not-contacted"
+  - title: "A note on Erdős's mysterious remark"
+    authors:
+      - "Zoltán Kovács"
+    type: "article"
+    location: "arXiv:2412.05190"
+    relationship: "background"
+    note: >-
+      Cited in formal-conjectures' Erdős Problem 91 file for background on
+      small-n distinct-distance minimizers (proving uniqueness for n = 5).
+  - title: "Erdős Problem #91"
+    type: "web page"
+    location: "https://www.erdosproblems.com/91"
+    relationship: "background"
+  - title: "formal-conjectures: Erdős Problem 91 (Erdos91.erdos_91.variants.nine)"
+    type: "formalization"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/91.lean"
+    relationship: "background"
+    note: >-
+      Source of the formal statement. Its distanceSet, distinctDistances, and
+      minimalDistinctDistances (FormalConjecturesForMathlib/Geometry/Metric.lean),
+      notation ℝ² (FormalConjecturesForMathlib/Geometry/2d.lean), and IsOptimal,
+      DilationEquivSimilar, and UniqueMinimizer (ErdosProblems/91.lean) are
+      repeated verbatim in Challenge.lean.
+    license: "Apache-2.0"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "builds-on"
+    note: >-
+      This development reuses the Lean statement Erdos91.erdos_91.variants.nine
+      and its supporting definitions, and supplies a proof of the statement.
+
+status:
+  scope: >-
+    The advertised statement ¬ UniqueMinimizer 9 is proved in full, as stated in
+    Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini 4 Neon (High)"]
+      framework: "Antigravity CLI"
+      tool_setup: >-
+        Antigravity CLI with the Aquifer MCP server (search over stored Lean
+        results and Mathlib, elaboration of files against Lean 4 v4.36.0 +
+        Mathlib, final compile and axiom audit); the proof was split into 4
+        sections each filled by a subagent, with the parent session planning,
+        checking, and packaging.
+      cost:
+        wall_time: "roughly 1.5 hours of planning and proving on 2026-12-18, plus packaging"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: >-
+        The human maintainer set the working method and the target-selection
+        rule and gave no mathematical guidance. Following the rule (the next
+        research-solved statement of formal-conjectures' Erdős problems with
+        no linked formal proof), the agent chose the target, planned the
+        diameter-graph dichotomy, pentagon non-extendability, and convex 9-cycle
+        proof independently, wrote all section proofs and checked them.
+    - method: "agent"
+      models: ["Claude Opus 5.5 (claude-opus-5-5)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Earlier Aquifer dogfooding sessions in Claude Code with the Aquifer MCP
+        server; produced the reusable planar coordinate-frame lemmas
+        (exists_plane_coords, eq_zero_of_two_linear, exists_plane_frame)
+        imported via Erdos91Nine/Plane.lean.
+      cost:
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+  spend_usd: "subscription-based"
+  notes: >-
+    Produced while dogfooding Aquifer, a store of Lean-verified results for AI
+    provers. The planar coordinate, Cayley-Menger, diameter-graph, orientation,
+    and acyclic-graph lemmas were reused from or added to Aquifer's memo library;
+    this repository is self-contained and depends on Mathlib only. Basis for the
+    human author credit: nyapicom designed and directs Aquifer, the tool the
+    agents used, designed and directed the working method under which the proof
+    was produced (target-selection rule, the plan / subagent / check loop,
+    verification and review before submission), and decided to submit the
+    result. nyapicom did not plan the proof or write the Lean code; the proof
+    planning, all Lean code, and its checking are the agents'.
+
+fidelity:
+  divergences: >-
+    None known in the statement, which matches formal-conjectures. The proof
+    establishes minimalDistinctDistances R^2 9 = 4 via a self-contained planar
+    diameter-graph dichotomy (either a 5-point diameter-independent set, forced
+    to be a regular pentagon that admits no 6th point at <= 3 distances via
+    exact Z[phi] filtering, or a diameter 9-cycle, forced to be strictly convex
+    with an adjacent interior angle sum > 3pi/2 contradicting the 2-distance
+    isosceles-trapezoid bound), and exhibits the 9-point triangular-lattice patch
+    and the regular nonagon as two non-similar optimal configurations.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The statement and all six definitions in Challenge.lean were checked against
+    formal-conjectures in Lean: elaborated next to formal-conjectures' Erdős 91
+    file, every copied definition equals the original by rfl and the advertised
+    statement equals the type of Erdos91.erdos_91.variants.nine by rfl. This
+    check was done outside this repository, in the environment of
+    formal-conjectures; Comparator checks Challenge.lean against Solution.lean.
+    No human mathematical review of the proof has been done; Lean's kernel
+    checks it.
+
+alignment:
+  namespace: "Erdos91Nine"
+  statements:
+    - source: "Erdős (1987), p. 171 (Erdős Problem 91, n = 9)"
+      lean: "Erdos91Nine.erdos_91_nine"
+      module: "Challenge"
+      status: "proved"
+      note: "Same statement as Erdos91.erdos_91.variants.nine in formal-conjectures."
+
+acknowledgements: >-
+  Mathlib; google-deepmind/formal-conjectures for the statement;
+  PalomarTemplate for the repository layout and checks.
