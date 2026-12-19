@@ -7,10 +7,12 @@ public import Erdos91Nine.SimpleGraph
 /-!
 # Erdős Problem 91 (`n = 9`): non-uniqueness of optimal 9-point configurations
 
-Proves `minimalDistinctDistances ℝ² 9 = 4` (`minimalDistinctDistances_nine_eq_four`) and exhibits
-two non-similar 9-point configurations attaining 4 distinct distances: the 9-point
-triangular-lattice patch `triGrid9Set` and the regular nonagon `nona9Set`
-(`not_dilationEquivSimilar_triGrid9_nona9`).
+Establishes the proof-development results used by `Solution.lean` to prove
+`Erdos91Nine.erdos_91_nine` (`¬ UniqueMinimizer 9`): `triGrid9Set_card_and_dists`,
+`nona9Set_card_and_dists`, `not_dilationEquivSimilar_triGrid9_nona9`,
+`four_le_distinctDistances_of_card_nine`, and `minimalDistinctDistances_nine_eq_four`
+(`minimalDistinctDistances ℝ² 9 = 4`). `Solution.lean` assembles `IsOptimal triGrid9Set 9`
+and `IsOptimal nona9Set 9` from these results to conclude `¬ UniqueMinimizer 9`.
 -/
 
 @[expose] public section

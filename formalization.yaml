@@ -6,10 +6,14 @@ project:
   description: >-
     A formal proof in Lean 4 + Mathlib of the n = 9 case of Erdős Problem 91 in
     the form stated as Erdos91.erdos_91.variants.nine in
-    google-deepmind/formal-conjectures: the minimum number of distinct pairwise
-    distances determined by 9 points in R^2 is 4, and there exist at least two
-    non-similar 9-point sets attaining 4 distinct distances (a 9-point patch of
-    the triangular lattice and the vertices of a regular nonagon).
+    google-deepmind/formal-conjectures (Erdos91Nine.erdos_91_nine : ¬ UniqueMinimizer 9),
+    which asserts that optimal 9-point sets in R^2 are not unique up to similarity.
+    While the selected theorem's formal conclusion specifies neither the minimum
+    distance count nor explicit witnesses, the accompanying proof development
+    (Erdos91Nine/Proof.lean) establishes that the minimum number of distinct
+    pairwise distances for 9 points in R^2 is 4 (minimalDistinctDistances ℝ² 9 = 4)
+    and exhibits two non-similar optimal witnesses attaining 4 distinct distances
+    (a 9-point patch of the triangular lattice and the vertices of a regular nonagon).
   authors:
     - "nyapicom"
   license: "Apache-2.0"
@@ -26,7 +30,7 @@ sources:
       - "Paul Erdős"
     type: "article"
     location: "Intuitive geometry (Siófok, 1985), Colloq. Math. Soc. János Bolyai 48 (1987), 167–177"
-    relationship: "formalizes"
+    relationship: "independently-proves"
     note: >-
       On p. 171, Erdős remarks that for n = 9 there are at least two
       non-similar optimal configurations minimizing the number of distinct
@@ -67,8 +71,15 @@ related_formalizations:
 
 status:
   scope: >-
-    The advertised statement ¬ UniqueMinimizer 9 is proved in full, as stated in
-    Challenge.lean.
+    The selected theorem Erdos91Nine.erdos_91_nine (¬ UniqueMinimizer 9), asserting
+    non-uniqueness up to similarity of optimal 9-point sets in R^2, is proved in
+    full as stated in Challenge.lean. The supporting proof development
+    (Erdos91Nine/Proof.lean) proves triGrid9Set_card_and_dists,
+    nona9Set_card_and_dists, not_dilationEquivSimilar_triGrid9_nona9,
+    four_le_distinctDistances_of_card_nine, and minimalDistinctDistances_nine_eq_four
+    (minimalDistinctDistances ℝ² 9 = 4), while Solution.lean assembles
+    IsOptimal triGrid9Set 9 and IsOptimal nona9Set 9 from those results to conclude
+    ¬ UniqueMinimizer 9.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -121,14 +132,17 @@ automation:
 
 fidelity:
   divergences: >-
-    None known in the statement, which matches formal-conjectures. The proof
-    establishes minimalDistinctDistances R^2 9 = 4 via a self-contained planar
-    diameter-graph dichotomy (either a 5-point diameter-independent set, forced
-    to be a regular pentagon that admits no 6th point at <= 3 distances via
-    exact Z[phi] filtering, or a diameter 9-cycle, forced to be strictly convex
-    with an adjacent interior angle sum > 3pi/2 contradicting the 2-distance
-    isosceles-trapezoid bound), and exhibits the 9-point triangular-lattice patch
-    and the regular nonagon as two non-similar optimal configurations.
+    None known in the statement, which matches formal-conjectures
+    (Erdos91.erdos_91.variants.nine : ¬ UniqueMinimizer 9, asserting non-uniqueness
+    up to similarity without specifying the minimum count or witnesses). In the
+    accompanying proof development (Erdos91Nine/Proof.lean), the proof establishes
+    minimalDistinctDistances R^2 9 = 4 via a self-contained planar diameter-graph
+    dichotomy (either a 5-point diameter-independent set, forced to be a regular
+    pentagon that admits no 6th point at <= 3 distances via exact Z[phi] filtering,
+    or a diameter 9-cycle, forced to be strictly convex with an adjacent interior
+    angle sum > 3pi/2 contradicting the 2-distance isosceles-trapezoid bound), and
+    exhibits the 9-point triangular-lattice patch and the regular nonagon as two
+    non-similar optimal configurations.
 
 review:
   status: "self-assessed"
@@ -151,7 +165,11 @@ alignment:
       lean: "Erdos91Nine.erdos_91_nine"
       module: "Challenge"
       status: "proved"
-      note: "Same statement as Erdos91.erdos_91.variants.nine in formal-conjectures."
+      note: >-
+        Same statement as Erdos91.erdos_91.variants.nine in formal-conjectures
+        (non-uniqueness up to similarity; the minimum count 4 and the two optimal
+        witnesses are proved in Erdos91Nine/Proof.lean, not stated in the theorem's
+        conclusion).
 
 acknowledgements: >-
   Mathlib; google-deepmind/formal-conjectures for the statement;

@@ -2,10 +2,16 @@
 
 [![CI](https://github.com/nyapicom/erdos91-nine/actions/workflows/ci.yml/badge.svg)](https://github.com/nyapicom/erdos91-nine/actions/workflows/ci.yml)
 
-A Lean 4 + Mathlib proof of the `n = 9` case of Erdős Problem 91 (`¬ UniqueMinimizer 9`): the
-minimum number of distinct pairwise Euclidean distances determined by `9` points in `ℝ²` is `4`,
-and there exist at least two non-similar `9`-point configurations achieving `4` distinct distances
-(a `9`-point patch of the triangular lattice and the vertices of a regular nonagon).
+A Lean 4 + Mathlib formalization of the `n = 9` case of Erdős Problem 91. The selected theorem
+`Erdos91Nine.erdos_91_nine` (`¬ UniqueMinimizer 9`) proves that optimal `9`-point
+configurations in `ℝ²` (those minimizing the number of distinct pairwise distances) are not unique
+up to similarity—its formal conclusion specifies neither the minimum distance count nor explicit
+witnesses. Separately, the accompanying proof development (`Erdos91Nine/Proof.lean`) establishes
+that the minimum number of distinct pairwise Euclidean distances determined by `9` points in `ℝ²`
+is `4` (`minimalDistinctDistances_nine_eq_four`) and that a `9`-point patch of the triangular
+lattice (`triGrid9Set`) and the vertices of a regular nonagon (`nona9Set`) are two non-similar
+optimal configurations achieving `4` distinct distances, from which `Solution.lean` deduces
+`¬ UniqueMinimizer 9`.
 
 | Lean | Statement | Source |
 |---|---|---|
@@ -122,9 +128,13 @@ with that repository's `distanceSet`, `distinctDistances`, `minimalDistinctDista
      (`no_two_dist_quad_large_adj_angles`), contradiction.
 5. **Conclusion (`four_le_distinctDistances_of_card_nine`, `minimalDistinctDistances_nine_eq_four`,
    `erdos_91_nine`).**
-   Every 9-point set in `ℝ²` determines at least 4 distinct distances, so
-   `minimalDistinctDistances ℝ² 9 = 4`; hence `triGrid9Set` and `nona9Set` are both optimal and
-   non-similar, proving `¬ UniqueMinimizer 9`.
+   `Erdos91Nine/Proof.lean` proves `triGrid9Set_card_and_dists`, `nona9Set_card_and_dists`,
+   `not_dilationEquivSimilar_triGrid9_nona9`, `four_le_distinctDistances_of_card_nine`, and
+   `minimalDistinctDistances_nine_eq_four` (`minimalDistinctDistances ℝ² 9 = 4`).
+   `Solution.lean` assembles `IsOptimal triGrid9Set 9` and `IsOptimal nona9Set 9` from those
+   results and concludes `Erdos91Nine.erdos_91_nine` (`¬ UniqueMinimizer 9`, whose formal
+   statement asserts non-uniqueness up to similarity without specifying the minimum count `4` or
+   the witnesses).
 
 The proof was planned and written directly without consulting a published proof of the `n = 9`
 case.

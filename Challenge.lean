@@ -8,9 +8,14 @@ public import Mathlib.Topology.MetricSpace.DilationEquiv
 /-!
 # Erdős Problem 91 (`n = 9`): non-uniqueness of optimal 9-point configurations
 
-For $n = 9$, the minimum number of distinct pairwise distances determined by $9$ points in
-$\mathbb{R}^2$ is $4$, and there exist at least two non-similar $9$-point sets achieving this
-minimum (a $9$-point patch of the triangular lattice and the regular nonagon).
+The selected theorem `Erdos91Nine.erdos_91_nine` (`¬ UniqueMinimizer 9`) asserts that optimal
+$9$-point sets in $\mathbb{R}^2$ (those minimizing the number of distinct pairwise distances) are
+not unique up to similarity: there exist at least two non-similar optimal $9$-point sets.
+The theorem's formal conclusion specifies neither that the minimum number of distinct distances
+is $4$ (`minimalDistinctDistances ℝ² 9 = 4`) nor which configurations achieve it; those facts
+(including the optimality of a $9$-point patch of the triangular lattice and the regular
+nonagon) are established in the accompanying proof development (`Erdos91Nine/Proof.lean`) and
+used in `Solution.lean` to deduce `¬ UniqueMinimizer 9`.
 
 The statement is `Erdos91.erdos_91.variants.nine` of google-deepmind/formal-conjectures, with
 that repository's `distanceSet`, `distinctDistances`, `minimalDistinctDistances`, `IsOptimal`,
